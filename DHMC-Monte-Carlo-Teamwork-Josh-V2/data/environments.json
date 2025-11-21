@@ -1,0 +1,271 @@
+[
+  {
+    "name": "Abandoned Grove",
+    "tier": 1,
+    "type": "Exploration",
+    "difficulty": 11,
+    "features": [
+      {
+        "name": "Barbed Vines",
+        "type": "action",
+        "description": "All targets within Very Close range of a point must succeed on an Agility Reaction Roll or take 1d8+3 physical damage and become Restrained.",
+        "parsed_effect": {
+          "type": "action",
+          "range": "Far",
+          "target": "ALL_IN_RANGE",
+          "actions": [
+            {
+              "action_type": "FORCE_REACTION_ROLL",
+              "details": {
+                "roll_type": "agility",
+                "on_fail": [
+                  {
+                    "action_type": "DEAL_DAMAGE",
+                    "damage_string": "1d8+3 phy"
+                  },
+                  {
+                    "action_type": "APPLY_CONDITION",
+                    "condition": "Restrained",
+                    "duration_text": "until freed"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "You Are Not Welcome Here",
+        "type": "action",
+        "description": "Summon a Young Dryad, two Sylvan Soldiers, and Minor Treants.",
+        "parsed_effect": {
+          "type": "action",
+          "actions": [
+            {
+              "action_type": "SUMMON_ADVERSARY",
+              "target": "Young Dryad",
+              "num_to_summon": 1
+            },
+            {
+              "action_type": "SUMMON_ADVERSARY",
+              "target": "Sylvan Soldier",
+              "num_to_summon": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Defiler",
+        "type": "action",
+        "cost": {
+          "type": "fear",
+          "value": 1
+        },
+        "description": "Spend a Fear to summon a Minor Chaos Elemental.",
+        "parsed_effect": {
+          "type": "action",
+          "actions": [
+            {
+              "action_type": "SUMMON_ADVERSARY",
+              "target": "Minor Chaos Elemental",
+              "num_to_summon": 1
+            },
+            {
+              "action_type": "TAKE_SPOTLIGHT"
+            }
+          ]
+        }
+      }
+    ],
+    "simId": "env-imported-1763518409895-0"
+  },
+  {
+    "name": "Ambushed",
+    "tier": 1,
+    "type": "Event",
+    "difficulty": 12,
+    "features": [
+      {
+        "name": "Surprise!",
+        "type": "action",
+        "description": "The ambushers reveal themselves. Gain 2 Fear and spotlight an adversary.",
+        "parsed_effect": {
+          "type": "action",
+          "actions": [
+            {
+              "action_type": "GAIN_FEAR",
+              "value": 2
+            },
+            {
+              "action_type": "NARRATIVE_EFFECT",
+              "description": "Ambushers reveal themselves. Spotlight shifts to adversary."
+            }
+          ]
+        }
+      }
+    ],
+    "simId": "env-imported-1763518409895-1"
+  },
+  {
+    "name": "Bustling Marketplace",
+    "tier": 1,
+    "type": "Social",
+    "difficulty": 10,
+    "features": [
+      {
+        "name": "Sticky Fingers",
+        "type": "action",
+        "description": "A thief tries to steal something. PC must make Instinct Roll or lose an item.",
+        "parsed_effect": {
+          "type": "action",
+          "target": "PRIMARY_TARGET",
+          "actions": [
+            {
+              "action_type": "FORCE_REACTION_ROLL",
+              "details": {
+                "roll_type": "instinct",
+                "on_fail": {
+                  "action_type": "STEAL_ITEM",
+                  "num_items": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Crowd Closes In",
+        "type": "reaction",
+        "description": "When a PC splits from the group, the crowd cuts them off.",
+        "parsed_effect": {
+          "type": "reaction",
+          "trigger": "ON_SPLIT_PARTY",
+          "actions": [
+            {
+              "action_type": "NARRATIVE_EFFECT",
+              "description": "Target is separated from party by crowd."
+            }
+          ]
+        }
+      }
+    ],
+    "simId": "env-imported-1763518409896-2"
+  },
+  {
+    "name": "Cliffside Ascent",
+    "tier": 1,
+    "type": "Traversal",
+    "difficulty": 12,
+    "features": [
+      {
+        "name": "The Climb",
+        "type": "passive",
+        "description": "Progress Countdown (12).",
+        "parsed_effect": {
+          "type": "passive",
+          "actions": [
+            {
+              "action_type": "NARRATIVE_EFFECT",
+              "description": "Progress Countdown (12) to reach top."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Fall",
+        "type": "action",
+        "cost": {
+          "type": "fear",
+          "value": 1
+        },
+        "description": "Spend a Fear to have a PC plummet. If not saved, they take damage based on countdown progress.",
+        "parsed_effect": {
+          "type": "action",
+          "actions": [
+            {
+              "action_type": "DEAL_DAMAGE",
+              "damage_string": "1d12 phy",
+              "details": "Scales with height (see SRD)."
+            },
+            {
+              "action_type": "NARRATIVE_EFFECT",
+              "description": "Countdown ticks up by 2."
+            }
+          ]
+        }
+      }
+    ],
+    "simId": "env-imported-1763518409896-3"
+  },
+  {
+    "name": "Raging River",
+    "tier": 1,
+    "type": "Traversal",
+    "difficulty": 10,
+    "features": [
+      {
+        "name": "Undertow",
+        "type": "action",
+        "cost": {
+          "type": "fear",
+          "value": 1
+        },
+        "description": "Spend a Fear to catch a PC. Agility Reaction or take damage and become Vulnerable.",
+        "parsed_effect": {
+          "type": "action",
+          "target": "PRIMARY_TARGET",
+          "actions": [
+            {
+              "action_type": "FORCE_REACTION_ROLL",
+              "details": {
+                "roll_type": "agility",
+                "on_fail": [
+                  {
+                    "action_type": "DEAL_DAMAGE",
+                    "damage_string": "1d6+1 phy"
+                  },
+                  {
+                    "action_type": "APPLY_CONDITION",
+                    "condition": "Vulnerable"
+                  },
+                  {
+                    "action_type": "MOVE",
+                    "range": "Close",
+                    "details": "Down river"
+                  }
+                ],
+                "on_success": [
+                  {
+                    "action_type": "DEAL_STRESS",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Patient Hunter",
+        "type": "action",
+        "cost": {
+          "type": "fear",
+          "value": 1
+        },
+        "description": "Summon a Glass Snake.",
+        "parsed_effect": {
+          "type": "action",
+          "actions": [
+            {
+              "action_type": "SUMMON_ADVERSARY",
+              "target": "Glass Snake",
+              "num_to_summon": 1,
+              "spotlight_summons": true
+            }
+          ]
+        }
+      }
+    ],
+    "simId": "env-imported-1763518409896-4"
+  }
+]

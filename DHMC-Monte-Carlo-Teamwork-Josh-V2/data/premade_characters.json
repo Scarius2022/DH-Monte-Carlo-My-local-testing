@@ -1,0 +1,752 @@
+{
+  "players": [
+    {
+  "name": "Tester",
+  "level": 1,
+  "class_key": "Guardian",
+  "subclass_key": "Stalwart",
+  "ancestry_key": "Dwarf",
+  "community_key": "Ridgeborne",
+  "traits": {
+    "strength": 2,
+    "agility": 0,
+    "finesse": 1,
+    "instinct": 1,
+    "presence": 0,
+    "knowledge": -1
+  },
+  "stats_snapshot": {
+    "max_hp": 6,
+    "max_stress": 5,
+    "evasion": 10,
+    "armor_slots": 0
+  },
+  "active_loadout": {
+    "primary_weapon_key": "Battleaxe",
+    "secondary_weapon_key": null,
+    "armor_key": null,
+    "domain_card_keys": [
+      "Get Back Up",
+      "Bare Bones"
+    ]
+  },
+  "experiences": [
+    "Gladiator",
+    "Performer"
+  ],
+  "current_state": {},
+  "id": "player-1763670605599-0.5731225344819694",
+  "simId": "player-1763670605599-0.5731225344819694",
+  "class": "Guardian",
+  "position": {
+    "x": 1,
+    "y": 1
+  },
+  "features": [
+    {
+      "name": "Unstoppable",
+      "type": "ACTION_AND_PASSIVE",
+      "description": "Become Unstoppable. Reduce phys dmg by 1 threshold. Add die to dmg. Immunity to Restrained/Vulnerable.",
+      "limit": "ONCE_PER_LONG_REST",
+      "cost": {
+        "type": "none"
+      },
+      "range": "Self",
+      "resource_mechanic": {
+        "type": "die",
+        "id": "unstoppable_die",
+        "start_value": 1,
+        "die_size": {
+          "1": "d4",
+          "5": "d6"
+        },
+        "trigger_increment": "ON_DEAL_HP_DAMAGE",
+        "reset_trigger": "SCENE_END_OR_MAX_VALUE"
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "APPLY_CONDITION",
+            "condition": "Unstoppable",
+            "target": "SELF",
+            "duration": "SCENE_OR_DIE_MAX"
+          }
+        ],
+        "passives": [
+          {
+            "action_type": "REDUCE_SEVERITY",
+            "value": 1,
+            "condition": "Unstoppable",
+            "trigger_criteria": {
+              "damage_type": "physical"
+            }
+          },
+          {
+            "action_type": "MODIFY_MECHANIC",
+            "mechanic": "ADD_RESOURCE_DIE_TO_DAMAGE",
+            "resource_id": "unstoppable_die",
+            "condition": "Unstoppable"
+          },
+          {
+            "action_type": "IMMUNITY",
+            "values": [
+              "Restrained",
+              "Vulnerable"
+            ],
+            "condition": "Unstoppable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Frontline Tank",
+      "type": "ACTION",
+      "description": "Spend 3 Hope to clear 2 Armor Slots.",
+      "cost": {
+        "type": "hope",
+        "value": 3
+      },
+      "range": "Self",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "HEAL_TARGET",
+            "target": "SELF",
+            "resource": "armor_slots",
+            "value": 2
+          }
+        ]
+      },
+      "is_class_hope_feature": true
+    },
+    {
+      "name": "Unwavering",
+      "type": "PASSIVE",
+      "description": "+1 Damage Thresholds.",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "MODIFY_STAT",
+            "details": {
+              "stat": "Thresholds",
+              "value": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Iron Will",
+      "type": "REACTION",
+      "description": "Mark extra Armor Slot to reduce physical severity.",
+      "trigger": "ON_TAKE_DAMAGE",
+      "trigger_criteria": {
+        "damage_type": "physical"
+      },
+      "cost": {
+        "type": "armor_slot",
+        "value": 1
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "REDUCE_SEVERITY",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unrelenting",
+      "type": "PASSIVE",
+      "description": "+2 Damage Thresholds.",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "MODIFY_STAT",
+            "details": {
+              "stat": "Thresholds",
+              "value": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partners-in-Arms",
+      "type": "REACTION",
+      "description": "Mark Armor Slot to reduce ally severity.",
+      "trigger": "ON_ALLY_TAKE_DAMAGE",
+      "range": "Very Close",
+      "cost": {
+        "type": "armor_slot",
+        "value": 1
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "REDUCE_SEVERITY",
+            "target": "ALLY",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Undaunted",
+      "type": "PASSIVE",
+      "description": "+3 Damage Thresholds.",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "MODIFY_STAT",
+            "details": {
+              "stat": "Thresholds",
+              "value": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loyal Protector",
+      "type": "REACTION",
+      "description": "Intercept damage for low HP ally.",
+      "trigger": "ON_ALLY_TAKE_DAMAGE",
+      "range": "Close",
+      "trigger_criteria": {
+        "ally_hp_max": 2
+      },
+      "cost": {
+        "type": "stress",
+        "value": 1
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "MOVE",
+            "target": "ALLY"
+          },
+          {
+            "action_type": "INTERCEPT_DAMAGE",
+            "target_self": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Thick Skin",
+      "type": "REACTION",
+      "description": "When taking Minor damage, mark 2 Stress instead of HP.",
+      "trigger": "ON_TAKE_DAMAGE",
+      "trigger_criteria": {
+        "threshold": "MINOR"
+      },
+      "cost": {
+        "type": "stress",
+        "value": 2
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "PREVENT_HP_MARK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Increased Fortitude",
+      "type": "REACTION",
+      "description": "Spend 3 Hope to halve incoming physical damage.",
+      "trigger": "ON_TAKE_DAMAGE",
+      "trigger_criteria": {
+        "damage_type": "physical"
+      },
+      "cost": {
+        "type": "hope",
+        "value": 3
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "HALVE_DAMAGE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Steady",
+      "type": "PASSIVE",
+      "description": "Advantage on climbing/traversal.",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "GAIN_ADVANTAGE",
+            "condition": "Traversal"
+          }
+        ]
+      }
+    }
+  ],
+  "conditions": [],
+  "abilityUsage": {},
+  "spellcastTrait": "strength",
+  "domainCards": [
+    {
+      "name": "Get Back Up",
+      "domain": "Blade",
+      "level": 1,
+      "type": "Ability",
+      "recall_cost": 1,
+      "description": "When you take Severe damage, you can mark a Stress to reduce the severity by one threshold.",
+      "parsed_effect": {
+        "trigger": "ON_TAKE_SEVERE_DAMAGE",
+        "type": "reaction",
+        "cost": {
+          "type": "stress",
+          "value": 1
+        },
+        "range": "Self",
+        "actions": [
+          {
+            "action_type": "REDUCE_SEVERITY",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bare Bones",
+      "domain": "Valor",
+      "level": 1,
+      "type": "Ability",
+      "recall_cost": 0,
+      "description": "When you choose not to equip armor, you have a base Armor Score of 3 + your Strength and use the following as your base damage thresholds...",
+      "parsed_effect": {
+        "type": "passive",
+        "actions": [
+          {
+            "action_type": "MODIFY_STAT",
+            "condition": "Not wearing armor",
+            "details": {
+              "stat": "Armor Score",
+              "new_value_string": "3 + Strength"
+            }
+          },
+          {
+            "action_type": "MODIFY_STAT",
+            "condition": "Not wearing armor",
+            "details": {
+              "stat": "Thresholds",
+              "new_value_string": "Tier-based (9/19, 11/24, 13/31, 15/38)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "proficiency": 1,
+  "armor_score": null,
+  "thresholds": {
+    "minor": 1,
+    "major": null,
+    "severe": null
+  },
+  "max_armor_slots": 0,
+  "primary_weapon": {
+    "name": "Battleaxe",
+    "tier": 1,
+    "type": "Physical",
+    "range": "Melee",
+    "burden": "Two-Handed",
+    "damage_die": "1d10",
+    "flat_bonus": 3,
+    "trait": "strength",
+    "feature": null,
+    "damage": "1d10+3"
+  },
+  "secondary_weapon": null,
+  "current_hp": 6,
+  "max_hp": 6,
+  "current_stress": 0,
+  "max_stress": 5,
+  "current_hope": 2,
+  "max_hope": 6,
+  "current_armor_slots": 0,
+  "evasion": 10,
+  "is_hydrated": true
+},
+{
+  "name": "Rookie Spellcaster",
+  "level": 1,
+  "class_key": "Wizard",
+  "subclass_key": "School of War",
+  "ancestry_key": "Goblin",
+  "community_key": "Orderborne",
+  "traits": {
+    "strength": -1,
+    "agility": 1,
+    "finesse": 0,
+    "instinct": 1,
+    "presence": 0,
+    "knowledge": 2
+  },
+  "stats_snapshot": {
+    "max_hp": 6,
+    "max_stress": 5,
+    "evasion": 11,
+    "armor_slots": 0
+  },
+  "active_loadout": {
+    "primary_weapon_key": "Wand",
+    "secondary_weapon_key": null,
+    "armor_key": "Gambeson",
+    "domain_card_keys": [
+      "Book Of Illiat",
+      "Bolt Beacon"
+    ]
+  },
+  "experiences": [
+    "Smarty Pants",
+    "Green Skinned"
+  ],
+  "current_state": {},
+  "id": "player-1763689681411-0.012477078591992319",
+  "simId": "player-1763689681411-0.012477078591992319",
+  "class": "Wizard",
+  "position": {
+    "x": 1,
+    "y": 1
+  },
+  "features": [
+    {
+      "name": "Prestidigitation",
+      "type": "ACTION",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "NARRATIVE_EFFECT",
+            "description": "Minor magic."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Strange Patterns",
+      "type": "PASSIVE",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "MODIFY_MECHANIC",
+            "mechanic": "TRIGGER_ON_ROLL_VALUE",
+            "value": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "Not This Time",
+      "type": "REACTION",
+      "cost": {
+        "type": "hope",
+        "value": 3
+      },
+      "range": "Far",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "FORCE_REROLL",
+            "target": "ADVERSARY"
+          }
+        ]
+      },
+      "is_class_hope_feature": true
+    },
+    {
+      "name": "Battlemage",
+      "type": "PASSIVE",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "MODIFY_STAT",
+            "details": {
+              "stat": "max_hp",
+              "value": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Face Your Fear",
+      "type": "PASSIVE",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "ADD_DAMAGE_DIE",
+            "die": "1d10",
+            "type": "magic",
+            "condition": "SUCCESS_WITH_FEAR"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Conjure Shield",
+      "type": "PASSIVE",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "MODIFY_STAT",
+            "details": {
+              "stat": "Evasion",
+              "value_key": "proficiency"
+            },
+            "condition": "current_hope >= 2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fueled by Fear",
+      "type": "PASSIVE",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "MODIFY_VALUE",
+            "feature": "Face Your Fear",
+            "target": "die",
+            "value": "2d10"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Thrive in Chaos",
+      "type": "ACTION_OPTION",
+      "cost": {
+        "type": "stress",
+        "value": 1
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "INCREASE_SEVERITY",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Have No Fear",
+      "type": "PASSIVE",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "MODIFY_VALUE",
+            "feature": "Face Your Fear",
+            "target": "die",
+            "value": "3d10"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Surefooted",
+      "type": "PASSIVE",
+      "description": "Ignore disadvantage on Agility rolls.",
+      "parsed_effect": {
+        "passives": [
+          {
+            "action_type": "IGNORE_DISADVANTAGE",
+            "condition": "Agility"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Danger Sense",
+      "type": "REACTION",
+      "description": "Once/rest, mark Stress to force adversary reroll vs you/ally.",
+      "limit": "ONCE_PER_REST",
+      "cost": {
+        "type": "stress",
+        "value": 1
+      },
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "FORCE_REROLL",
+            "target": "ADVERSARY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dedicated",
+      "type": "ACTION",
+      "description": "Once/rest, roll d20 as Hope Die.",
+      "limit": "ONCE_PER_REST",
+      "parsed_effect": {
+        "actions": [
+          {
+            "action_type": "MODIFY_MECHANIC",
+            "mechanic": "HOPE_DIE_SIZE",
+            "value": "d20"
+          }
+        ]
+      }
+    }
+  ],
+  "conditions": [],
+  "abilityUsage": {},
+  "spellcastTrait": "knowledge",
+  "domainCards": [
+    {
+      "name": "Book Of Illiat",
+      "domain": "Codex",
+      "level": 1,
+      "type": "Grimoire",
+      "recall_cost": 2,
+      "parsed_effect": {
+        "spells": [
+          {
+            "name": "Slumber",
+            "type": "action",
+            "range": "Very Close",
+            "actions": [
+              {
+                "action_type": "SPELLCAST_ROLL",
+                "target": "PRIMARY_TARGET",
+                "details": {
+                  "on_success": [
+                    {
+                      "action_type": "APPLY_CONDITION",
+                      "condition": "Asleep",
+                      "duration_text": "until they take damage or GM spends Fear"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Arcane Barrage",
+            "type": "action",
+            "cost": {
+              "type": "hope",
+              "value": "X"
+            },
+            "range": "Close",
+            "limit": "Once per rest",
+            "actions": [
+              {
+                "action_type": "DEAL_DAMAGE",
+                "damage_string": "Xd6 mag",
+                "is_direct": false,
+                "details": "X is the number of Hope spent."
+              }
+            ]
+          },
+          {
+            "name": "Telepathy",
+            "type": "action",
+            "cost": {
+              "type": "hope",
+              "value": 1
+            },
+            "range": "Self",
+            "actions": [
+              {
+                "action_type": "NARRATIVE_EFFECT",
+                "description": "Open mental communication with one target you can see."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bolt Beacon",
+      "domain": "Splendor",
+      "level": 1,
+      "type": "Spell",
+      "recall_cost": 1,
+      "description": "Make a Spellcast Roll against a target within Far range. On a success, spend a Hope to send a bolt... dealing d8+2 magic damage using your Proficiency. The target becomes temporarily Vulnerable and glows brightly...",
+      "parsed_effect": {
+        "type": "action",
+        "range": "Far",
+        "actions": [
+          {
+            "action_type": "SPELLCAST_ROLL",
+            "target": "PRIMARY_TARGET",
+            "details": {
+              "on_success": [
+                {
+                  "action_type": "CONDITIONAL_EFFECT",
+                  "cost": {
+                    "type": "hope",
+                    "value": 1
+                  },
+                  "details": {
+                    "action_type": "MULTI_ACTION",
+                    "actions": [
+                      {
+                        "action_type": "DEAL_DAMAGE",
+                        "damage_string": "1d8+2 mag",
+                        "use_proficiency": true,
+                        "is_direct": false
+                      },
+                      {
+                        "action_type": "APPLY_CONDITION",
+                        "condition": "Vulnerable",
+                        "duration_text": "temporarily"
+                      },
+                      {
+                        "action_type": "APPLY_CONDITION",
+                        "condition": "Glowing",
+                        "duration_text": "until Vulnerable is cleared"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "proficiency": 1,
+  "thresholds": {
+    "minor": 1,
+    "major": 6,
+    "severe": 12
+  },
+  "armor_score": 3,
+  "max_armor_slots": 0,
+  "primary_weapon": {
+    "name": "Wand",
+    "tier": 1,
+    "type": "Magic",
+    "range": "Far",
+    "burden": "One-Handed",
+    "damage_die": "1d6",
+    "flat_bonus": 1,
+    "trait": "knowledge",
+    "feature": null,
+    "damage": "1d6+1"
+  },
+  "secondary_weapon": null,
+  "current_hp": 6,
+  "max_hp": 6,
+  "current_stress": 0,
+  "max_stress": 5,
+  "current_hope": 2,
+  "max_hope": 6,
+  "current_armor_slots": 0,
+  "evasion": 11,
+  "is_hydrated": true
+}
+  ]
+}
